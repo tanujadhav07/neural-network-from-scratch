@@ -1,68 +1,91 @@
-# Neural Network from Scratch (NumPy)
 
-A simple feed-forward neural network built from scratch using only NumPy to classify
-handwritten digits (0-9). No machine learning library is used for the model itself.
-`scikit-learn` is used only to load the digits dataset.
+# Neural Network from Scratch using NumPy
+
+A simple feed-forward neural network built from scratch using Python and NumPy to classify handwritten digits (0–9) from the Scikit-learn Digits dataset.
+
+The neural network's forward propagation, loss calculation, backpropagation, and gradient descent are implemented manually without using a deep learning framework.
 
 ## Features
 
-- Forward propagation with ReLU and Softmax activation functions
-- Cross-entropy loss and accuracy calculation
-- Backpropagation and mini-batch gradient descent, written manually
-- Train/test split (80% / 20%)
-- Visualisation of the training loss, accuracy curves and sample predictions
+- Implements a feed-forward neural network using NumPy.
+- Uses ReLU activation in the hidden layer.
+- Uses Softmax activation in the output layer.
+- Implements cross-entropy loss.
+- Implements backpropagation and mini-batch gradient descent.
+- Tracks training loss and accuracy.
+- Visualizes training performance and sample predictions.
 
 ## Network Architecture
 
-| Layer  | Size | Activation |
-|--------|------|------------|
-| Input  | 64 (8x8 pixel image) | - |
-| Hidden | 32 neurons | ReLU |
-| Output | 10 (digits 0-9) | Softmax |
+| Layer | Neurons | Activation |
+|---|---:|---|
+| Input | 64 | None |
+| Hidden | 32 | ReLU |
+| Output | 10 | Softmax |
 
-## How It Works
+## Dataset
 
-1. **Forward pass:** the input is multiplied by the weights, passed through ReLU, then through Softmax to give a probability for each digit.
-2. **Loss:** cross-entropy measures how far the predictions are from the correct labels.
-3. **Backpropagation:** gradients of the loss are calculated for every weight and bias.
-4. **Update:** weights are adjusted using gradient descent (learning rate 0.1).
-5. This is repeated for 100 epochs using mini-batches of 32 samples.
+This project uses the Scikit-learn Digits dataset.
 
-## Results
+- 1,797 handwritten digit images.
+- Each image is 8 × 8 pixels.
+- 64 input features per image.
+- 10 output classes (digits 0–9).
+- 80% training data and 20% testing data.
 
-- Final test accuracy: about 95%
-- Training accuracy reaches about 99%, so there is mild overfitting
+**Note:** This project uses the Scikit-learn Digits dataset, not the MNIST dataset.
 
-![Training curves](training_curves.png)
-![Sample predictions](predictions.png)
+## Technologies Used
+
+- Python
+- NumPy
+- Matplotlib
+- Scikit-learn (for dataset loading only)
 
 ## How to Run
 
-1. Install Python 3.8 or higher.
-2. Install the required libraries:
+1. Clone this repository:
 
-```
-python -m pip install numpy matplotlib scikit-learn
-```
+   ```bash
+   git clone https://github.com/tanujadhav07/neural-network-from-scratch.git
+   ```
 
-3. Run the script from this folder:
+2. Navigate to the project folder:
 
-```
-python neural_network.py
-```
+   ```bash
+   cd neural-network-from-scratch
+   ```
 
-Two plots are shown and saved as `training_curves.png` and `predictions.png`.
+3. Install dependencies:
 
-## Tech Stack
+   ```bash
+   python -m pip install numpy matplotlib scikit-learn
+   ```
 
-- Python 3
-- NumPy (the model)
-- Matplotlib (visualisation)
-- scikit-learn (dataset loading only)
+4. Run the program:
 
-## Possible Improvements
+   ```bash
+   python neural_network.py
+   ```
 
-- Add more hidden layers or neurons
-- Add regularisation (dropout or L2) to reduce overfitting
-- Try other learning rates or optimisers such as momentum or Adam
-- Train on the larger MNIST dataset
+## Output
+
+The program generates:
+
+- `training_curves.png` – Training loss and accuracy plots.
+- `predictions.png` – Sample handwritten digit predictions.
+
+## Learning Outcomes
+
+- Understanding neural network architecture.
+- Implementing forward propagation and backpropagation.
+- Understanding activation functions and loss functions.
+- Working with NumPy for matrix operations.
+- Evaluating model performance.
+
+## Future Improvements
+
+- Experiment with different network architectures.
+- Add regularization techniques.
+- Experiment with different optimizers.
+- Extend the implementation to larger datasets such as MNIST.
